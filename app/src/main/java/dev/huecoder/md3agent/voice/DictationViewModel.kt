@@ -187,10 +187,8 @@ class DictationViewModel(
         SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> UiText.Resource(R.string.dictation_error_microphone_denied)
         SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> UiText.Resource(R.string.dictation_error_no_speech)
         SpeechRecognizer.ERROR_RECOGNIZER_BUSY,
-        SpeechRecognizer.ERROR_SERVICE_NOT_SUPPORTED,
         SpeechRecognizer.ERROR_SERVER,
-        SpeechRecognizer.ERROR_NETWORK,
-        -> UiText.Resource(R.string.dictation_error_recognizer_unavailable)
+        SpeechRecognizer.ERROR_NETWORK -> UiText.Resource(R.string.dictation_error_recognizer_unavailable)
         else -> UiText.Resource(R.string.dictation_error_transcription_failed)
     }
 

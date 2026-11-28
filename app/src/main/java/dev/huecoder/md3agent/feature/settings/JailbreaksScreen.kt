@@ -102,7 +102,7 @@ fun JailbreaksScreen(onBack: () -> Unit, onEditPreset: (String?) -> Unit) {
             itemsIndexed(builtIns, key = { _, preset -> preset.id }) { index, preset ->
                 JailbreakCard(
                     preset = preset,
-                    shape = ListItemDefaults.segmentedShapes(index, builtIns.size),
+                    shape = segmentShape(index, builtIns.size),
                     recommended = modelTags.any { tag -> preset.tags.contains(tag) },
                     onClick = { onEditPreset(preset.id) },
                 )
@@ -112,7 +112,7 @@ fun JailbreaksScreen(onBack: () -> Unit, onEditPreset: (String?) -> Unit) {
             itemsIndexed(custom, key = { _, preset -> preset.id }) { index, preset ->
                 JailbreakCard(
                     preset = preset,
-                    shape = ListItemDefaults.segmentedShapes(index, custom.size + 1),
+                    shape = segmentShape(index, custom.size + 1),
                     recommended = modelTags.any { tag -> preset.tags.contains(tag) },
                     onClick = { onEditPreset(preset.id) },
                 )
@@ -121,7 +121,7 @@ fun JailbreaksScreen(onBack: () -> Unit, onEditPreset: (String?) -> Unit) {
                 SettingCard(
                     icon = MaterialSymbols.Rounded.Add,
                     title = stringResource(R.string.jailbreaks_add),
-                    shape = ListItemDefaults.segmentedShapes(custom.size, custom.size + 1),
+                    shape = segmentShape(custom.size, custom.size + 1),
                     badgeContainer = MaterialTheme.colorScheme.surfaceContainerHighest,
                     badgeContent = MaterialTheme.colorScheme.onSurface,
                     onClick = { onEditPreset(null) },

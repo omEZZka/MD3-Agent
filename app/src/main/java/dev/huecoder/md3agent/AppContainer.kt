@@ -92,6 +92,7 @@ import dev.huecoder.md3agent.data.settings.AgentProfile
 import dev.huecoder.md3agent.data.settings.VoiceSettings
 import dev.huecoder.md3agent.voice.ProviderSpeechSynthesizer
 import dev.huecoder.md3agent.voice.SpeechSynthesizer
+import dev.huecoder.md3agent.voice.SystemSpeechRecognizer
 import dev.huecoder.md3agent.voice.SystemSpeechSynthesizer
 import dev.huecoder.md3agent.voice.VoicePreviewPlayer
 import dev.huecoder.md3agent.voice.VoiceRecorder
