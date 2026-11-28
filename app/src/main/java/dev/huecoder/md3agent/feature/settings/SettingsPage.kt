@@ -37,6 +37,7 @@ enum class SettingsPage(
     private val isAvailable: (ModeSettings) -> Boolean = { true },
 ) {
     MODELS(MaterialSymbols.Rounded.Hub, R.string.settings_models, SettingsSection.ASSISTANT),
+    JAILBREAKS(MaterialSymbols.Rounded.Auto_awesome, R.string.settings_jailbreaks, SettingsSection.ASSISTANT),
     MODE(MaterialSymbols.Rounded.Tune, R.string.settings_mode, SettingsSection.ASSISTANT),
     AGENT(MaterialSymbols.Rounded.Face, R.string.settings_agent, SettingsSection.ASSISTANT),
     MEMORY(MaterialSymbols.Rounded.Neurology, R.string.settings_memory, SettingsSection.ASSISTANT),

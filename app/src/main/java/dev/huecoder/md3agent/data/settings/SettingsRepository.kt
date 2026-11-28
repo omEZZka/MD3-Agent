@@ -89,6 +89,11 @@ class SettingsRepository(
         prefs.remove(Keys.LEGACY_AGENT)
     }
 
+    suspend fun updateJailbreaks(transform: (JailbreakSettings) -> JailbreakSettings) = store.edit { prefs ->
+        val current = decodeOrDefault(prefs[Keys.JAILBREAKS], JailbreakSettings.serializer(), JailbreakSettings())
+        prefs[Keys.JAILBREAKS] = json.encodeToString(JailbreakSettings.serializer(), transform(current))
+    }
+
     suspend fun updateNetwork(network: NetworkSettings) = store.edit { prefs ->
         prefs[Keys.NETWORK] = json.encodeToString(NetworkSettings.serializer(), network)
     }
@@ -162,6 +167,7 @@ class SettingsRepository(
             notifications = decodeOrDefault(prefs[Keys.NOTIFICATIONS], NotificationSettings.serializer(), NotificationSettings()),
             assistant = decodeOrDefault(prefs[Keys.ASSISTANT], AssistantSettings.serializer(), AssistantSettings()),
             mode = decodeOrDefault(prefs[Keys.MODE], ModeSettings.serializer(), ModeSettings()),
+            jailbreaks = decodeOrDefault(prefs[Keys.JAILBREAKS], JailbreakSettings.serializer(), JailbreakSettings()),
         )
     }
 
@@ -248,6 +254,7 @@ class SettingsRepository(
         val REMEMBERED_MODELS = stringPreferencesKey("remembered_models")
         val LEGACY_AGENT = stringPreferencesKey("agent")
         val AGENTS = stringPreferencesKey("agents")
+        val JAILBREAKS = stringPreferencesKey("jailbreaks")
         val NETWORK = stringPreferencesKey("network")
         val TOOLS_ENCRYPTED = stringPreferencesKey("tools_encrypted")
         val CHAT = stringPreferencesKey("chat")

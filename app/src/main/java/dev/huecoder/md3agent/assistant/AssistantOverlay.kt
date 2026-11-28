@@ -101,7 +101,7 @@ fun AssistantOverlay(
     val speakingId by viewModel.speakingId.collectAsStateWithLifecycle()
     val prompt by viewModel.pendingPrompt.collectAsStateWithLifecycle()
     var input by remember(activation) { mutableStateOf("") }
-    val dictationModel = appViewModel(key = "overlay-dictation-$activation") { DictationViewModel(it.newVoiceRecorder(), it.transcriptions, it.settings) }
+    val dictationModel = appViewModel(key = "overlay-dictation-$activation") { DictationViewModel(it.newVoiceRecorder(), it.transcriptions, it.settings, it.newSystemSpeechRecognizer()) }
     val dictation = rememberDictationControls(
         model = dictationModel,
         onTranscript = {

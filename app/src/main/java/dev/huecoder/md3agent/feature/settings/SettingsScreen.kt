@@ -44,6 +44,7 @@ import dev.huecoder.md3agent.data.settings.EmbeddingKind
 import dev.huecoder.md3agent.assistant.AssistantRole
 import dev.huecoder.md3agent.data.settings.AppSettings
 import dev.huecoder.md3agent.data.settings.ModeSettings
+import dev.huecoder.md3agent.data.settings.RecognitionEngine
 import dev.huecoder.md3agent.data.settings.SpeakReplies
 import dev.huecoder.md3agent.data.settings.ToolPermission
 import dev.huecoder.md3agent.tools.ToolRegistry
@@ -58,6 +59,7 @@ import kotlinx.coroutines.flow.map
 @Immutable
 data class SettingsDestinations(
     val models: () -> Unit,
+    val jailbreaks: () -> Unit,
     val appearance: () -> Unit,
     val chat: () -> Unit,
     val about: () -> Unit,
@@ -77,6 +79,7 @@ data class SettingsDestinations(
 ) {
     fun open(page: SettingsPage, settings: AppSettings) = when (page) {
         SettingsPage.MODELS -> models()
+        SettingsPage.JAILBREAKS -> jailbreaks()
         SettingsPage.MODE -> mode()
         SettingsPage.AGENT -> if (settings.mode.multipleAgents) agent() else editAgent(settings.agents.active.id)
         SettingsPage.MEMORY -> memory()
@@ -173,6 +176,7 @@ private fun searchRows(pages: List<SettingsPage>, mode: ModeSettings): List<Sett
 @Composable
 private fun pageSummary(page: SettingsPage, settings: AppSettings, registry: ToolRegistry, isAssistant: Boolean, reminderCount: Int): String = when (page) {
     SettingsPage.MODELS -> modelsSummary(settings)
+    SettingsPage.JAILBREAKS -> jailbreaksSummary(settings)
     SettingsPage.MODE -> stringResource(settings.mode.preset?.titleRes ?: R.string.mode_custom)
     SettingsPage.AGENT -> stringResource(R.string.settings_agent_summary, settings.agents.active.name)
     SettingsPage.MEMORY -> memorySummary(settings)
@@ -227,8 +231,17 @@ private fun modelsSummary(settings: AppSettings): String {
 }
 
 @Composable
+private fun jailbreaksSummary(settings: AppSettings): String =
+    stringResource(R.string.settings_jailbreaks_summary, settings.jailbreaks.available().size)
+
+@Composable
 private fun voiceSummary(settings: AppSettings): String {
-    val provider = settings.voice.transcriptionProvider?.name ?: stringResource(R.string.settings_voice_no_provider)
+    val engine = stringResource(
+        when (settings.voice.recognitionEngine) {
+            RecognitionEngine.SYSTEM -> R.string.voice_recognition_system
+            RecognitionEngine.PROVIDER -> R.string.voice_recognition_provider
+        },
+    )
     val speak = stringResource(
         when (settings.voice.speakReplies) {
             SpeakReplies.NEVER -> R.string.settings_voice_speak_never
@@ -236,7 +249,7 @@ private fun voiceSummary(settings: AppSettings): String {
             SpeakReplies.ALWAYS -> R.string.settings_voice_speak_always
         },
     )
-    return stringResource(R.string.settings_voice_summary, provider, speak)
+    return stringResource(R.string.settings_voice_summary, engine, speak)
 }
 
 @Composable

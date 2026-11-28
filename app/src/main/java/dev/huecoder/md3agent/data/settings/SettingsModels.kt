@@ -47,6 +47,7 @@ data class AppSettings(
     val notifications: NotificationSettings = NotificationSettings(),
     val assistant: AssistantSettings = AssistantSettings(),
     val mode: ModeSettings = ModeSettings(),
+    val jailbreaks: JailbreakSettings = JailbreakSettings(),
 ) {
     fun provider(id: String?): ProviderProfile? = providers.firstOrNull { it.id == id }
 

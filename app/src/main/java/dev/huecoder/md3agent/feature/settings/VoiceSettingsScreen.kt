@@ -39,6 +39,7 @@ import com.composables.icons.materialsymbols.rounded.Translate
 import com.composables.icons.materialsymbols.rounded.Volume_up
 import dev.huecoder.md3agent.R
 import dev.huecoder.md3agent.data.settings.InvokeInput
+import dev.huecoder.md3agent.data.settings.RecognitionEngine
 import dev.huecoder.md3agent.data.settings.SpeakReplies
 import dev.huecoder.md3agent.data.settings.SpeechOutput
 import dev.huecoder.md3agent.data.settings.VoiceProvider
@@ -84,6 +85,14 @@ internal fun VoiceSettingsContent(
         itemsIndexed(inputs, key = { _, row -> "input-$row" }) { index, row ->
             val shape = ListItemDefaults.segmentedShapes(index, inputs.size).shape
             when (row) {
+                InputRow.ENGINE -> ChoiceCard(
+                    icon = MaterialSymbols.Rounded.Graphic_eq,
+                    title = R.string.voice_settings_recognition_engine,
+                    summary = recognitionHint(voice),
+                    choices = RECOGNITION_CHOICES,
+                    selected = voice.recognitionEngine,
+                    shape = shape,
+                ) { value -> onUpdate { it.copy(recognitionEngine = value) } }
                 InputRow.PROVIDER -> MenuCard(
                     icon = MaterialSymbols.Rounded.Mic,
                     title = stringResource(R.string.voice_settings_transcription_provider),
@@ -155,7 +164,7 @@ internal fun VoiceSettingsContent(
 }
 
 private enum class InputRow {
-    PROVIDER, LANGUAGE, INVOKE;
+    ENGINE, PROVIDER, LANGUAGE, INVOKE;
 
     companion object {
         fun shownFor(voice: VoiceSettings) = entries.filter { it != PROVIDER || voice.providers.isNotEmpty() }
@@ -263,6 +272,20 @@ private fun outputHint(voice: VoiceSettings): Int = when {
     voice.speechOutput == SpeechOutput.SYSTEM -> R.string.voice_settings_engine_hint_system
     voice.speechProvider == null -> R.string.voice_settings_engine_needs_provider
     else -> R.string.voice_settings_engine_hint_provider
+}
+
+private val RECOGNITION_CHOICES = listOf(
+    Choice(RecognitionEngine.SYSTEM, R.string.voice_recognition_system),
+    Choice(RecognitionEngine.PROVIDER, R.string.voice_recognition_provider),
+)
+
+private fun recognitionHint(voice: VoiceSettings): Int = when (voice.recognitionEngine) {
+    RecognitionEngine.SYSTEM -> R.string.voice_recognition_system_hint
+    RecognitionEngine.PROVIDER -> if (voice.transcriptionProvider == null) {
+        R.string.voice_settings_engine_needs_provider
+    } else {
+        R.string.voice_recognition_provider_hint
+    }
 }
 
 private val INVOKE_CHOICES = listOf(

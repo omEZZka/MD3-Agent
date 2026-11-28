@@ -16,6 +16,12 @@ data class ProviderEditorRoute(val providerId: String? = null)
 data object AgentsRoute
 
 @Serializable
+data object JailbreaksRoute
+
+@Serializable
+data class JailbreakEditorRoute(val presetId: String? = null)
+
+@Serializable
 data class AgentEditorRoute(val agentId: String? = null)
 
 @Serializable

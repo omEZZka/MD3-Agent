@@ -215,6 +215,8 @@ class AppContainer(context: Context) {
 
     fun newVoiceRecorder() = VoiceRecorder(appContext)
 
+    fun newSystemSpeechRecognizer() = SystemSpeechRecognizer(appContext)
+
     fun newSpeechSynthesizer(voice: VoiceSettings, agent: AgentProfile): SpeechSynthesizer {
         val provider = voice.speechProviderFor(agent.voice)
         return if (provider != null) {

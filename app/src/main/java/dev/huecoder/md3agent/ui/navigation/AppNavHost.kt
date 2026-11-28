@@ -37,6 +37,8 @@ import dev.huecoder.md3agent.feature.files.MediaScreen
 import dev.huecoder.md3agent.feature.playground.PlaygroundScreen
 import dev.huecoder.md3agent.feature.settings.AboutScreen
 import dev.huecoder.md3agent.feature.settings.AppearanceScreen
+import dev.huecoder.md3agent.feature.settings.JailbreakEditorScreen
+import dev.huecoder.md3agent.feature.settings.JailbreaksScreen
 import dev.huecoder.md3agent.feature.settings.ChatSettingsScreen
 import dev.huecoder.md3agent.feature.settings.ModelsScreen
 import dev.huecoder.md3agent.feature.settings.RemindersScreen
@@ -117,6 +119,7 @@ private fun AppNavGraph(start: Any, chatToOpen: String?, onChatOpened: () -> Uni
                 },
                 settingsDestinations = SettingsDestinations(
                     models = { navController.navigate(ModelsRoute) },
+                    jailbreaks = { navController.navigate(JailbreaksRoute) },
                     appearance = { navController.navigate(AppearanceRoute) },
                     chat = { navController.navigate(ChatSettingsRoute) },
                     about = { navController.navigate(AboutRoute) },
@@ -164,6 +167,15 @@ private fun AppNavGraph(start: Any, chatToOpen: String?, onChatOpened: () -> Uni
         }
         screen<AgentsRoute>(backMotion) {
             AgentsScreen(onBack = navController::popBackStack, onEditAgent = { navController.navigate(AgentEditorRoute(it)) })
+        }
+        screen<JailbreaksRoute>(backMotion) {
+            JailbreaksScreen(
+                onBack = navController::popBackStack,
+                onEditPreset = { navController.navigate(JailbreakEditorRoute(it)) },
+            )
+        }
+        screen<JailbreakEditorRoute>(backMotion) { entry ->
+            JailbreakEditorScreen(presetId = entry.toRoute<JailbreakEditorRoute>().presetId, onDone = navController::popBackStack)
         }
         screen<AgentEditorRoute>(backMotion) { entry ->
             AgentEditorScreen(agentId = entry.toRoute<AgentEditorRoute>().agentId, onDone = navController::popBackStack)

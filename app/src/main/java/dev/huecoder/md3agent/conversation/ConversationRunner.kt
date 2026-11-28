@@ -147,7 +147,7 @@ class ConversationRunner(
     private suspend fun generateReply(chatId: String, resuming: Boolean) {
         val current = settings.current()
         val model = resolveModel(chatId, current) ?: return chats.save(errorMessage(chatId, NO_MODEL_SELECTED))
-        val agent = current.agents.forChat(chats.chat(chatId)?.agentId)
+        val agent = agentForChat(chatId, current)
         val toolSettings = agent.tools(current.tools)
         try {
             var failedRound = if (resuming) chats.history(chatId).lastOrNull()?.takeIf(::isFailedRound) else null
@@ -239,7 +239,7 @@ class ConversationRunner(
     suspend fun previewPrompt(chatId: String): PromptPreview? {
         val current = settings.current()
         val model = resolveModel(chatId, current) ?: return null
-        val agent = current.agents.forChat(chats.chat(chatId)?.agentId)
+        val agent = agentForChat(chatId, current)
         val toolSettings = agent.tools(current.tools)
         tools.awaitReady()
         val info = catalog.infoLoaded(model.provider.id, model.modelId)
@@ -274,6 +274,12 @@ class ConversationRunner(
             attachments.contentFor(attachment)?.let { contents[attachment.id] = it }
         }
         return TurnAssembler.assemble(systemPrompt.render(agent, tools.promptNotes(toolSettings), if (gate.privateContextAllowed()) memories.instant() else emptyList()), history, contents, continuing)
+    }
+
+    private suspend fun agentForChat(chatId: String, current: AppSettings): AgentProfile {
+        val agent = current.agents.forChat(chats.chat(chatId)?.agentId)
+        val preset = current.jailbreaks.forSession(chatId) ?: return agent
+        return agent.copy(systemPromptTemplate = preset.prompt)
     }
 
     private suspend fun resolveModel(chatId: String, current: AppSettings): ResolvedModel? {

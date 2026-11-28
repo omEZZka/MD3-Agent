@@ -21,8 +21,8 @@ android {
         applicationId = "dev.huecoder.md3agent"
         minSdk = 29
         targetSdk = 36
-        versionCode = 12
-        versionName = "0.9.6"
+        versionCode = 13
+        versionName = "0.9.7-00001"
 
         ndk { abiFilters += "arm64-v8a" }
     }
@@ -30,6 +30,7 @@ android {
     signingConfigs {
         create("release") {
             if (signingProperties.isNotEmpty()) {
+                storeType = "PKCS12"
                 storeFile = rootProject.file(signingProperties.getProperty("storeFile"))
                 storePassword = signingProperties.getProperty("storePassword")
                 keyAlias = signingProperties.getProperty("keyAlias")

@@ -32,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.composables.icons.materialsymbols.MaterialSymbols
+import com.composables.icons.materialsymbols.rounded.Auto_awesome
 import com.composables.icons.materialsymbols.rounded.Delete
 import com.composables.icons.materialsymbols.rounded.Edit
 import com.composables.icons.materialsymbols.rounded.More_vert
@@ -54,12 +55,13 @@ private enum class ChatDialog { RENAME, DELETE, LOOK }
 class ChatMenuActions(
     val pickModel: () -> Unit,
     val openContext: () -> Unit,
+    val jailbreak: () -> Unit,
     val rename: () -> Unit,
     val look: () -> Unit,
     val delete: () -> Unit,
 ) {
     companion object {
-        val None = ChatMenuActions({}, {}, {}, {}, {})
+        val None = ChatMenuActions({}, {}, {}, {}, {}, {})
     }
 }
 
@@ -70,6 +72,7 @@ fun ChatTopBar(
     onBack: () -> Unit,
     onPickModel: () -> Unit,
     onOpenContext: () -> Unit,
+    onJailbreak: () -> Unit,
     onRename: (String) -> Unit,
     onDelete: () -> Unit,
     onLookChange: (ChatLook) -> Unit,
@@ -79,6 +82,7 @@ fun ChatTopBar(
     val actions = ChatMenuActions(
         pickModel = onPickModel,
         openContext = onOpenContext,
+        jailbreak = onJailbreak,
         rename = { dialog = ChatDialog.RENAME },
         look = { dialog = ChatDialog.LOOK },
         delete = { dialog = ChatDialog.DELETE },
@@ -207,6 +211,22 @@ internal fun ColumnScope.ChatMenuItems(state: ChatUiState, actions: ChatMenuActi
         },
         leadingIcon = { Icon(MaterialSymbols.Rounded.Smart_toy, contentDescription = null) },
         onClick = { dismiss(); actions.pickModel() },
+    )
+    DropdownMenuItem(
+        text = {
+            Column {
+                Text(stringResource(R.string.chat_jailbreak_session))
+                Text(
+                    state.jailbreakName ?: stringResource(R.string.jailbreak_none),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        },
+        leadingIcon = { Icon(MaterialSymbols.Rounded.Auto_awesome, contentDescription = null) },
+        onClick = { dismiss(); actions.jailbreak() },
     )
     DropdownMenuItem(
         text = { Text(stringResource(R.string.home_rename)) },

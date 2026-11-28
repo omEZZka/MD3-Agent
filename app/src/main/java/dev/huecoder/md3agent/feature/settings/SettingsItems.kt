@@ -8,6 +8,9 @@ data class SettingsItem(val page: SettingsPage, @StringRes val title: Int, @Stri
 val SETTINGS_ITEMS: List<SettingsItem> = listOf(
     SettingsItem(SettingsPage.MODELS, R.string.settings_add_provider, R.string.settings_section_providers),
 
+    SettingsItem(SettingsPage.JAILBREAKS, R.string.jailbreaks_search),
+    SettingsItem(SettingsPage.JAILBREAKS, R.string.jailbreaks_add),
+
     SettingsItem(SettingsPage.MODE, R.string.mode_phone_control, R.string.mode_switches),
     SettingsItem(SettingsPage.MODE, R.string.mode_shell_and_files, R.string.mode_switches),
     SettingsItem(SettingsPage.MODE, R.string.mode_mcp, R.string.mode_switches),

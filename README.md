@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/huecoder/MD3-Agent/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/huecoder/MD3-Agent?style=flat-square"></a>
+  <a href="https://github.com/omEZZka/MD3-Agent/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/omEZZka/MD3-Agent?style=flat-square"></a>
   <a href="LICENSE"><img alt="License: GPL v3" src="https://img.shields.io/badge/license-GPLv3-blue?style=flat-square"></a>
   <img alt="Android 10 and up" src="https://img.shields.io/badge/Android-10%2B-3DDC84?style=flat-square&logo=android&logoColor=white">
   <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=flat-square&logo=kotlin&logoColor=white">
@@ -36,7 +36,14 @@ MD3 Agent talks to the model provider you choose and hands the model a set of to
 
 It is only a client. There is no backend, no sign-up and no telemetry. Chats live in a local database, API keys are encrypted with the Android Keystore, and the app talks to your provider directly.
 
-The project is at version 0.8, so expect some rough edges. Bug reports are welcome.
+The project is at version 0.9.7, so expect some rough edges. Bug reports are welcome.
+
+### Fork changes (omEZZka/MD3-Agent)
+
+- **Jailbreaks** in Settings: a library of open-source prompt presets plus your own presets, with a smart filter by the current model's capabilities and family.
+- **Jailbreak this session** in the chat menu: apply a preset to one chat only; the rest keep their normal prompt.
+- **System speech recognition**: voice input can use the Google/system recognizer installed on the phone with no API key (or an offline language pack), alongside the existing provider transcription.
+- Updates check this fork's GitHub releases; the fork keeps the original `applicationId` and uses its own signing key.
 
 ## Features
 
@@ -140,7 +147,7 @@ The app never updates itself. **Check for updates** in About looks at GitHub Rel
 To check that an APK is genuine, run `apksigner verify --print-certs md3-agent-<version>.apk` and compare the SHA-256 digest of the signer certificate with this one:
 
 ```
-a269959f24a0b8816fbcf313dff1641a0b16a505b2acb8e8701f92a688e411e5
+5ab5ff29500681df2bbca4fe055f2495127541e479c8ff73a965a80141e190cd
 ```
 
 ## Troubleshooting
@@ -167,7 +174,7 @@ Android restricts accessibility for apps that were installed from outside a stor
 ## Build
 
 ```bash
-git clone https://github.com/huecoder/MD3-Agent.git
+git clone https://github.com/omEZZka/MD3-Agent.git
 cd MD3-Agent
 ./gradlew assembleDebug
 ./gradlew testDebugUnitTest

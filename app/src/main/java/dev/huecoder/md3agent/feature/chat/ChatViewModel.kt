@@ -61,6 +61,7 @@ data class ChatUiState(
     val title: UiText = NEW_CHAT_TITLE,
     val agentId: String? = null,
     val agentName: String = AgentProfile.DEFAULT_AGENT_NAME,
+    val jailbreakName: String? = null,
     val modelId: String? = null,
     val selection: ModelSelection? = null,
     val modelFamily: ModelFamily? = null,
@@ -143,7 +144,7 @@ class ChatViewModel(
                 combine(chats.observeChat(id), chats.observeBranch(id), runner.drafts, appSettings, pendingFocus) { chat, branch, drafts, current, focus ->
                     val agent = current.agents.forChat(chat?.agentId)
                     buildState(id, chat, branch, drafts[id], focus)
-                        .copy(agentId = agent.id, agentName = agent.name)
+                        .copy(agentId = agent.id, agentName = agent.name, jailbreakName = current.jailbreaks.forSession(id)?.name)
                         .withChatSettings(current.chat)
                         .withSelection(chat?.selection ?: current.activeSelection, current.chat)
                 }
@@ -256,6 +257,11 @@ class ChatViewModel(
     fun selectAgent(agentId: String) {
         val id = chatId.value
         if (id == null) pendingAgentId.value = agentId else viewModelScope.launch { chats.setAgent(id, agentId) }
+    }
+
+    fun setJailbreak(presetId: String?) {
+        val id = chatId.value ?: return
+        appScope.launch { settings.updateJailbreaks { it.applyToSession(id, presetId) } }
     }
 
     private fun ChatUiState.withChatSettings(chat: ChatSettings) = copy(

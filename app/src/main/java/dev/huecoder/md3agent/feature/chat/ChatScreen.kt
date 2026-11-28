@@ -82,6 +82,7 @@ import dev.huecoder.md3agent.ui.avatar.ProvideAgentLook
 import dev.huecoder.md3agent.ui.avatar.TypingAttention
 import dev.huecoder.md3agent.ui.avatar.knockoutArea
 import dev.huecoder.md3agent.ui.avatar.knockoutObstacle
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 @Composable
@@ -100,6 +101,7 @@ fun ChatScreen(chatId: String?, onBack: () -> Unit, onOpenChat: (String) -> Unit
         viewModel.saveDraft(text)
     }
     var pickingModel by rememberSaveable { mutableStateOf(false) }
+    var jailbreaking by rememberSaveable { mutableStateOf(false) }
     var showingContext by rememberSaveable { mutableStateOf(false) }
     var editingId by rememberSaveable { mutableStateOf<String?>(null) }
     var stashedDraft by rememberSaveable { mutableStateOf("") }
@@ -107,6 +109,9 @@ fun ChatScreen(chatId: String?, onBack: () -> Unit, onOpenChat: (String) -> Unit
     val keyboard = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
     val library = (context.applicationContext as App).container.library
+    val jailbreakSettings by remember(context) {
+        (context.applicationContext as App).container.settings.settings.map { it.jailbreaks }
+    }.collectAsStateWithLifecycle(initialValue = null)
     val forkTitle = stringResource(R.string.chat_fork_title, state.title.asString())
     val typingAttention = remember { TypingAttention() }
     val knockout = remember { KnockoutStage() }
@@ -160,7 +165,7 @@ fun ChatScreen(chatId: String?, onBack: () -> Unit, onOpenChat: (String) -> Unit
         if (attachMenu.isOpen) attachMenu.slide.release()
     }
     BackHandler(enabled = editingId != null && !attachMenu.isOpen) { finishEdit() }
-    val dictationModel = appViewModel(key = "dictation-$chatId") { DictationViewModel(it.newVoiceRecorder(), it.transcriptions, it.settings) }
+    val dictationModel = appViewModel(key = "dictation-$chatId") { DictationViewModel(it.newVoiceRecorder(), it.transcriptions, it.settings, it.newSystemSpeechRecognizer()) }
     val askMicrophone = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) dictationModel.start() else dictationModel.fail(UiText.Resource(R.string.dictation_error_microphone_denied))
     }
@@ -192,6 +197,15 @@ fun ChatScreen(chatId: String?, onBack: () -> Unit, onOpenChat: (String) -> Unit
         )
     }
 
+    if (jailbreaking) {
+        JailbreakPickerSheet(
+            presets = jailbreakSettings?.available().orEmpty(),
+            selectedId = chatId?.let { jailbreakSettings?.sessionPresets?.get(it) },
+            onPick = viewModel::setJailbreak,
+            onDismiss = { jailbreaking = false },
+        )
+    }
+
     val contextMeter = state.context
     if (showingContext && contextMeter != null) {
         ContextSheet(contextMeter, load = viewModel::contextBreakdown, onChangeLimit = viewModel::setContextWindow, onDismiss = { showingContext = false })
@@ -209,6 +223,7 @@ fun ChatScreen(chatId: String?, onBack: () -> Unit, onOpenChat: (String) -> Unit
                         onBack = onBack,
                         onPickModel = { pickingModel = true },
                         onOpenContext = { showingContext = true },
+                        onJailbreak = { jailbreaking = true },
                         onRename = viewModel::rename,
                         onDelete = { viewModel.delete(); onBack() },
                         onLookChange = viewModel::setLook,

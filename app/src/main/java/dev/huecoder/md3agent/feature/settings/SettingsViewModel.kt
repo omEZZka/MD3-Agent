@@ -6,6 +6,7 @@ import dev.huecoder.md3agent.data.settings.AppSettings
 import dev.huecoder.md3agent.data.settings.AssistantSettings
 import dev.huecoder.md3agent.data.settings.ChatSettings
 import dev.huecoder.md3agent.data.settings.InterfaceSettings
+import dev.huecoder.md3agent.data.settings.JailbreakSettings
 import dev.huecoder.md3agent.data.settings.NotificationSettings
 import dev.huecoder.md3agent.data.settings.SettingsRepository
 import dev.huecoder.md3agent.data.settings.ToolSettings
@@ -37,6 +38,10 @@ class SettingsViewModel(private val repository: SettingsRepository) : ViewModel(
 
     fun updateVoice(transform: (VoiceSettings) -> VoiceSettings) {
         viewModelScope.launch { repository.updateVoice(transform) }
+    }
+
+    fun updateJailbreaks(transform: (JailbreakSettings) -> JailbreakSettings) {
+        viewModelScope.launch { repository.updateJailbreaks(transform) }
     }
 
     fun updateTools(transform: (ToolSettings) -> ToolSettings) {

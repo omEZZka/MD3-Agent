@@ -47,6 +47,9 @@ data class VoiceProvider(
 enum class SpeechOutput { SYSTEM, PROVIDER }
 
 @Serializable
+enum class RecognitionEngine { SYSTEM, PROVIDER }
+
+@Serializable
 enum class SpeakReplies { NEVER, AFTER_VOICE_INPUT, ALWAYS }
 
 @Serializable
@@ -60,6 +63,7 @@ data class VoiceSettings(
     val language: String = "",
     val speakReplies: SpeakReplies = SpeakReplies.AFTER_VOICE_INPUT,
     val speechOutput: SpeechOutput = SpeechOutput.SYSTEM,
+    val recognitionEngine: RecognitionEngine = RecognitionEngine.SYSTEM,
     val invokeInput: InvokeInput = InvokeInput.TEXT,
 ) {
     val transcriptionProvider: VoiceProvider?
