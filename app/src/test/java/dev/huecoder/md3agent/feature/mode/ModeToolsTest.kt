@@ -1,9 +1,9 @@
-package dev.huecoder.md3agent.feature.mode
+package dev.omma.md3agent.feature.mode
 
-import dev.huecoder.md3agent.data.settings.ModePreset
-import dev.huecoder.md3agent.data.settings.ModeSettings
-import dev.huecoder.md3agent.data.settings.ToolPermission
-import dev.huecoder.md3agent.data.settings.ToolSettings
+import dev.omma.md3agent.data.settings.ModePreset
+import dev.omma.md3agent.data.settings.ModeSettings
+import dev.omma.md3agent.data.settings.ToolPermission
+import dev.omma.md3agent.data.settings.ToolSettings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

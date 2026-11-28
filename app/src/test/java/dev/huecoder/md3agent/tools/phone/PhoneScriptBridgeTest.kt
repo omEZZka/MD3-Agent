@@ -1,17 +1,17 @@
-package dev.huecoder.md3agent.tools.phone
+package dev.omma.md3agent.tools.phone
 
-import dev.huecoder.md3agent.system.control.ActionResult
-import dev.huecoder.md3agent.system.control.ElementSelector
-import dev.huecoder.md3agent.system.control.PhoneAction
-import dev.huecoder.md3agent.system.control.PhoneReport
-import dev.huecoder.md3agent.system.control.PhoneRequest
-import dev.huecoder.md3agent.system.control.ScreenProbe
-import dev.huecoder.md3agent.system.control.ScreenReading
-import dev.huecoder.md3agent.system.control.ScreenSnapshot
-import dev.huecoder.md3agent.system.control.ScriptPhone
-import dev.huecoder.md3agent.system.control.StepReport
-import dev.huecoder.md3agent.system.control.Target
-import dev.huecoder.md3agent.system.control.testElement
+import dev.omma.md3agent.system.control.ActionResult
+import dev.omma.md3agent.system.control.ElementSelector
+import dev.omma.md3agent.system.control.PhoneAction
+import dev.omma.md3agent.system.control.PhoneReport
+import dev.omma.md3agent.system.control.PhoneRequest
+import dev.omma.md3agent.system.control.ScreenProbe
+import dev.omma.md3agent.system.control.ScreenReading
+import dev.omma.md3agent.system.control.ScreenSnapshot
+import dev.omma.md3agent.system.control.ScriptPhone
+import dev.omma.md3agent.system.control.StepReport
+import dev.omma.md3agent.system.control.Target
+import dev.omma.md3agent.system.control.testElement
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
 import kotlinx.serialization.json.Json
@@ -81,7 +81,7 @@ class PhoneScriptBridgeTest {
         error("No reply for $operation within the time limit")
     }
 
-    private fun snapshot(vararg elements: dev.huecoder.md3agent.system.control.ScreenElement) =
+    private fun snapshot(vararg elements: dev.omma.md3agent.system.control.ScreenElement) =
         ScreenSnapshot("com.android.settings", elements.toList(), 0, 1080, 2400, emptyList(), ScreenProbe("com.android.settings", 1L, emptyList()), emptyMap())
 
     @Test

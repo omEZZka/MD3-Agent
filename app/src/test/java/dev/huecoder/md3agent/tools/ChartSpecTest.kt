@@ -1,4 +1,4 @@
-package dev.huecoder.md3agent.tools
+package dev.omma.md3agent.tools
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject

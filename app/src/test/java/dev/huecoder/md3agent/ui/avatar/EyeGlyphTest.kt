@@ -1,4 +1,4 @@
-package dev.huecoder.md3agent.ui.avatar
+package dev.omma.md3agent.ui.avatar
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

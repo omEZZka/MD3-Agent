@@ -1,10 +1,10 @@
-package dev.huecoder.md3agent.feature.chat.diagram
+package dev.omma.md3agent.feature.chat.diagram
 
-import dev.huecoder.md3agent.tools.DiagramDirection
-import dev.huecoder.md3agent.tools.DiagramEdge
-import dev.huecoder.md3agent.tools.DiagramNode
-import dev.huecoder.md3agent.tools.DiagramNodeKind
-import dev.huecoder.md3agent.tools.DiagramSpec
+import dev.omma.md3agent.tools.DiagramDirection
+import dev.omma.md3agent.tools.DiagramEdge
+import dev.omma.md3agent.tools.DiagramNode
+import dev.omma.md3agent.tools.DiagramNodeKind
+import dev.omma.md3agent.tools.DiagramSpec
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

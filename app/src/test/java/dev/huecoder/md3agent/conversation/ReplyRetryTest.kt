@@ -1,7 +1,7 @@
-package dev.huecoder.md3agent.conversation
+package dev.omma.md3agent.conversation
 
-import dev.huecoder.md3agent.llm.ProviderException
-import dev.huecoder.md3agent.net.NetworkFailureKind
+import dev.omma.md3agent.llm.ProviderException
+import dev.omma.md3agent.net.NetworkFailureKind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull

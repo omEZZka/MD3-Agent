@@ -1,8 +1,8 @@
-package dev.huecoder.md3agent.conversation
+package dev.omma.md3agent.conversation
 
-import dev.huecoder.md3agent.data.settings.LockGuard
-import dev.huecoder.md3agent.tools.phone.PhoneActionTool
-import dev.huecoder.md3agent.tools.web.WebSearchTool
+import dev.omma.md3agent.data.settings.LockGuard
+import dev.omma.md3agent.tools.phone.PhoneActionTool
+import dev.omma.md3agent.tools.web.WebSearchTool
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

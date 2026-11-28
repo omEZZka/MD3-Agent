@@ -1,12 +1,12 @@
-package dev.huecoder.md3agent.tools
+package dev.omma.md3agent.tools
 
-import dev.huecoder.md3agent.data.settings.ToolPermission
-import dev.huecoder.md3agent.data.settings.ToolSettings
-import dev.huecoder.md3agent.llm.ToolCall
-import dev.huecoder.md3agent.llm.ToolSpec
-import dev.huecoder.md3agent.tools.web.DuckDuckGoHtml
-import dev.huecoder.md3agent.tools.web.HtmlText
-import dev.huecoder.md3agent.tools.web.SearchHit
+import dev.omma.md3agent.data.settings.ToolPermission
+import dev.omma.md3agent.data.settings.ToolSettings
+import dev.omma.md3agent.llm.ToolCall
+import dev.omma.md3agent.llm.ToolSpec
+import dev.omma.md3agent.tools.web.DuckDuckGoHtml
+import dev.omma.md3agent.tools.web.HtmlText
+import dev.omma.md3agent.tools.web.SearchHit
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonObject
 import org.junit.Assert.assertEquals

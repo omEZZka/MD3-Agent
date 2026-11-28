@@ -1,9 +1,9 @@
-package dev.huecoder.md3agent.feature.settings
+package dev.omma.md3agent.feature.settings
 
-import dev.huecoder.md3agent.data.settings.ToolPermission
-import dev.huecoder.md3agent.ui.components.ToolCategory
-import dev.huecoder.md3agent.ui.components.ToolGroup
-import dev.huecoder.md3agent.ui.components.group
+import dev.omma.md3agent.data.settings.ToolPermission
+import dev.omma.md3agent.ui.components.ToolCategory
+import dev.omma.md3agent.ui.components.ToolGroup
+import dev.omma.md3agent.ui.components.group
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

@@ -1,4 +1,4 @@
-package dev.huecoder.md3agent.data.memory
+package dev.omma.md3agent.data.memory
 
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals

@@ -1,6 +1,6 @@
-package dev.huecoder.md3agent.feature.home
+package dev.omma.md3agent.feature.home
 
-import dev.huecoder.md3agent.data.settings.SwipeAction
+import dev.omma.md3agent.data.settings.SwipeAction
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

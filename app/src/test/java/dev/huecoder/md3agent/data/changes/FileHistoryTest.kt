@@ -1,10 +1,10 @@
-package dev.huecoder.md3agent.data.changes
+package dev.omma.md3agent.data.changes
 
-import dev.huecoder.md3agent.data.db.RevisionDao
-import dev.huecoder.md3agent.data.db.RevisionEntity
-import dev.huecoder.md3agent.data.db.RevisionOperation
-import dev.huecoder.md3agent.data.settings.FileScope
-import dev.huecoder.md3agent.system.files.DeviceFiles
+import dev.omma.md3agent.data.db.RevisionDao
+import dev.omma.md3agent.data.db.RevisionEntity
+import dev.omma.md3agent.data.db.RevisionOperation
+import dev.omma.md3agent.data.settings.FileScope
+import dev.omma.md3agent.system.files.DeviceFiles
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking

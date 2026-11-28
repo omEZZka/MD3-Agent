@@ -1,6 +1,6 @@
-package dev.huecoder.md3agent.assistant
+package dev.omma.md3agent.assistant
 
-import dev.huecoder.md3agent.data.files.ViewableFile
+import dev.omma.md3agent.data.files.ViewableFile
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

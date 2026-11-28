@@ -1,9 +1,9 @@
-package dev.huecoder.md3agent.llm
+package dev.omma.md3agent.llm
 
-import dev.huecoder.md3agent.data.settings.HeaderEntry
-import dev.huecoder.md3agent.data.settings.NetworkSettings
-import dev.huecoder.md3agent.data.settings.ProviderProfile
-import dev.huecoder.md3agent.net.HttpClientProvider
+import dev.omma.md3agent.data.settings.HeaderEntry
+import dev.omma.md3agent.data.settings.NetworkSettings
+import dev.omma.md3agent.data.settings.ProviderProfile
+import dev.omma.md3agent.net.HttpClientProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay

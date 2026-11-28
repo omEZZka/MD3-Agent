@@ -1,11 +1,11 @@
-package dev.huecoder.md3agent.data.settings
+package dev.omma.md3agent.data.settings
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
-import dev.huecoder.md3agent.llm.models.ReasoningEffort
+import dev.omma.md3agent.llm.models.ReasoningEffort
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope

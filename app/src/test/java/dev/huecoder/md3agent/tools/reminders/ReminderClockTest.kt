@@ -1,6 +1,6 @@
-package dev.huecoder.md3agent.tools.reminders
+package dev.omma.md3agent.tools.reminders
 
-import dev.huecoder.md3agent.tools.ToolArgumentException
+import dev.omma.md3agent.tools.ToolArgumentException
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.time.ZoneId

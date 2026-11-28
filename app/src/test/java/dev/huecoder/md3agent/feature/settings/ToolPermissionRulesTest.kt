@@ -1,6 +1,6 @@
-package dev.huecoder.md3agent.feature.settings
+package dev.omma.md3agent.feature.settings
 
-import dev.huecoder.md3agent.data.settings.ToolPermission
+import dev.omma.md3agent.data.settings.ToolPermission
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

@@ -1,4 +1,4 @@
-package dev.huecoder.md3agent.feature.playground
+package dev.omma.md3agent.feature.playground
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size

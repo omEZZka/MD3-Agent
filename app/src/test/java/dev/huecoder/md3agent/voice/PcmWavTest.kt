@@ -1,4 +1,4 @@
-package dev.huecoder.md3agent.voice
+package dev.omma.md3agent.voice
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

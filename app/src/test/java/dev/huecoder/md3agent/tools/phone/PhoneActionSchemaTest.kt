@@ -1,9 +1,9 @@
-package dev.huecoder.md3agent.tools.phone
+package dev.omma.md3agent.tools.phone
 
-import dev.huecoder.md3agent.system.control.GlobalKey
-import dev.huecoder.md3agent.system.control.Observe
-import dev.huecoder.md3agent.system.control.SwipeDirection
-import dev.huecoder.md3agent.tools.ToolArgumentException
+import dev.omma.md3agent.system.control.GlobalKey
+import dev.omma.md3agent.system.control.Observe
+import dev.omma.md3agent.system.control.SwipeDirection
+import dev.omma.md3agent.tools.ToolArgumentException
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive

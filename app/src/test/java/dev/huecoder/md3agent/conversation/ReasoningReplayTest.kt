@@ -1,12 +1,12 @@
-package dev.huecoder.md3agent.conversation
+package dev.omma.md3agent.conversation
 
-import dev.huecoder.md3agent.data.db.MessageEntity
-import dev.huecoder.md3agent.data.db.MessageRole
-import dev.huecoder.md3agent.data.db.MessageStatus
-import dev.huecoder.md3agent.data.settings.ApiFormat
-import dev.huecoder.md3agent.llm.ReasoningBlock
-import dev.huecoder.md3agent.llm.ReasoningTrace
-import dev.huecoder.md3agent.llm.ToolCall
+import dev.omma.md3agent.data.db.MessageEntity
+import dev.omma.md3agent.data.db.MessageRole
+import dev.omma.md3agent.data.db.MessageStatus
+import dev.omma.md3agent.data.settings.ApiFormat
+import dev.omma.md3agent.llm.ReasoningBlock
+import dev.omma.md3agent.llm.ReasoningTrace
+import dev.omma.md3agent.llm.ToolCall
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.assertEquals
@@ -62,7 +62,7 @@ class ReasoningReplayTest {
             emptyMap(),
         )
 
-        val assistants = turns.filter { it.role == dev.huecoder.md3agent.llm.ChatTurn.Role.ASSISTANT }
+        val assistants = turns.filter { it.role == dev.omma.md3agent.llm.ChatTurn.Role.ASSISTANT }
         assertNull(assistants[0].reasoning)
         assertNull(assistants[1].reasoning)
         assertEquals(trace, assistants[2].reasoning)

@@ -1,7 +1,7 @@
-package dev.huecoder.md3agent.system.files
+package dev.omma.md3agent.system.files
 
-import dev.huecoder.md3agent.system.shell.Shell
-import dev.huecoder.md3agent.system.shell.ShellResult
+import dev.omma.md3agent.system.shell.Shell
+import dev.omma.md3agent.system.shell.ShellResult
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeout

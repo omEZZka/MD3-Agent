@@ -1,6 +1,6 @@
-package dev.huecoder.md3agent.ui.avatar
+package dev.omma.md3agent.ui.avatar
 
-import dev.huecoder.md3agent.data.settings.AgentProfile
+import dev.omma.md3agent.data.settings.AgentProfile
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue

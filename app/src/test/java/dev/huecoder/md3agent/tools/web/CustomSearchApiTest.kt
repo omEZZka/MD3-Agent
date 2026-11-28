@@ -1,14 +1,14 @@
-package dev.huecoder.md3agent.tools.web
+package dev.omma.md3agent.tools.web
 
-import dev.huecoder.md3agent.data.settings.CustomSearch
-import dev.huecoder.md3agent.data.settings.HeaderEntry
-import dev.huecoder.md3agent.data.settings.NetworkSettings
-import dev.huecoder.md3agent.data.settings.SearchBackend
-import dev.huecoder.md3agent.data.settings.SearchMethod
-import dev.huecoder.md3agent.data.settings.SearchPresets
-import dev.huecoder.md3agent.data.settings.SearchSettings
-import dev.huecoder.md3agent.net.HttpClientProvider
-import dev.huecoder.md3agent.tools.ToolArgumentException
+import dev.omma.md3agent.data.settings.CustomSearch
+import dev.omma.md3agent.data.settings.HeaderEntry
+import dev.omma.md3agent.data.settings.NetworkSettings
+import dev.omma.md3agent.data.settings.SearchBackend
+import dev.omma.md3agent.data.settings.SearchMethod
+import dev.omma.md3agent.data.settings.SearchPresets
+import dev.omma.md3agent.data.settings.SearchSettings
+import dev.omma.md3agent.net.HttpClientProvider
+import dev.omma.md3agent.tools.ToolArgumentException
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest

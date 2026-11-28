@@ -1,11 +1,11 @@
-package dev.huecoder.md3agent.prompt
+package dev.omma.md3agent.prompt
 
 import android.content.ContextWrapper
-import dev.huecoder.md3agent.data.db.MemoryEntity
-import dev.huecoder.md3agent.data.db.MemoryTier
-import dev.huecoder.md3agent.data.settings.AgentProfile
-import dev.huecoder.md3agent.ui.pictures.PictureOptions
-import dev.huecoder.md3agent.ui.pictures.PictureSyntax
+import dev.omma.md3agent.data.db.MemoryEntity
+import dev.omma.md3agent.data.db.MemoryTier
+import dev.omma.md3agent.data.settings.AgentProfile
+import dev.omma.md3agent.ui.pictures.PictureOptions
+import dev.omma.md3agent.ui.pictures.PictureSyntax
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue

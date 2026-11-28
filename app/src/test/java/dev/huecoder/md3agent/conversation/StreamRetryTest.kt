@@ -1,8 +1,8 @@
-package dev.huecoder.md3agent.conversation
+package dev.omma.md3agent.conversation
 
-import dev.huecoder.md3agent.llm.CompletionEvent
-import dev.huecoder.md3agent.llm.ProviderException
-import dev.huecoder.md3agent.net.NetworkFailureKind
+import dev.omma.md3agent.llm.CompletionEvent
+import dev.omma.md3agent.llm.ProviderException
+import dev.omma.md3agent.net.NetworkFailureKind
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.toList

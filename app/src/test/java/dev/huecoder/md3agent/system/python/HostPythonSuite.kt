@@ -1,4 +1,4 @@
-package dev.huecoder.md3agent.system.python
+package dev.omma.md3agent.system.python
 
 import org.junit.Assert.assertEquals
 import org.junit.Assume.assumeTrue

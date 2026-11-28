@@ -1,14 +1,14 @@
-package dev.huecoder.md3agent.voice
+package dev.omma.md3agent.voice
 
-import dev.huecoder.md3agent.data.settings.ApiFormat
-import dev.huecoder.md3agent.data.settings.NetworkSettings
-import dev.huecoder.md3agent.data.settings.ProviderProfile
-import dev.huecoder.md3agent.data.settings.VoiceProvider
-import dev.huecoder.md3agent.llm.ProviderException
-import dev.huecoder.md3agent.llm.SpeechVoice
-import dev.huecoder.md3agent.llm.TranscriptionClient
-import dev.huecoder.md3agent.llm.VoiceListClient
-import dev.huecoder.md3agent.net.HttpClientProvider
+import dev.omma.md3agent.data.settings.ApiFormat
+import dev.omma.md3agent.data.settings.NetworkSettings
+import dev.omma.md3agent.data.settings.ProviderProfile
+import dev.omma.md3agent.data.settings.VoiceProvider
+import dev.omma.md3agent.llm.ProviderException
+import dev.omma.md3agent.llm.SpeechVoice
+import dev.omma.md3agent.llm.TranscriptionClient
+import dev.omma.md3agent.llm.VoiceListClient
+import dev.omma.md3agent.net.HttpClientProvider
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest

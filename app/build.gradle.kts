@@ -14,15 +14,15 @@ val signingProperties = Properties().apply {
 }
 
 android {
-    namespace = "dev.huecoder.md3agent"
+    namespace = "dev.omma.md3agent"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "dev.huecoder.md3agent"
+        applicationId = "dev.omma.md3agent"
         minSdk = 29
         targetSdk = 36
-        versionCode = 13
-        versionName = "0.9.7-00001"
+        versionCode = 14
+        versionName = "0.9.8-00001"
 
         ndk { abiFilters += "arm64-v8a" }
     }

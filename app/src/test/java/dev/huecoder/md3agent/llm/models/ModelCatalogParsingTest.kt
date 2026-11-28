@@ -1,4 +1,4 @@
-package dev.huecoder.md3agent.llm.models
+package dev.omma.md3agent.llm.models
 
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals

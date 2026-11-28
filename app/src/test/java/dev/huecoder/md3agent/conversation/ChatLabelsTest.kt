@@ -1,8 +1,8 @@
-package dev.huecoder.md3agent.conversation
+package dev.omma.md3agent.conversation
 
-import dev.huecoder.md3agent.data.chat.ChatGlyph
-import dev.huecoder.md3agent.data.chat.ChatShape
-import dev.huecoder.md3agent.data.chat.ChatTint
+import dev.omma.md3agent.data.chat.ChatGlyph
+import dev.omma.md3agent.data.chat.ChatShape
+import dev.omma.md3agent.data.chat.ChatTint
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

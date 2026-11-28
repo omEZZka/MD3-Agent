@@ -1,4 +1,4 @@
-package dev.huecoder.md3agent.ui.pictures
+package dev.omma.md3agent.ui.pictures
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

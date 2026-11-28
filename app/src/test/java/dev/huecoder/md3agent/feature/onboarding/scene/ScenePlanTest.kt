@@ -1,4 +1,4 @@
-package dev.huecoder.md3agent.feature.onboarding.scene
+package dev.omma.md3agent.feature.onboarding.scene
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

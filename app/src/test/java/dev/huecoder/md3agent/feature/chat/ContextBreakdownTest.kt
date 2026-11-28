@@ -1,8 +1,8 @@
-package dev.huecoder.md3agent.feature.chat
+package dev.omma.md3agent.feature.chat
 
-import dev.huecoder.md3agent.llm.ChatTurn
-import dev.huecoder.md3agent.llm.ToolCall
-import dev.huecoder.md3agent.llm.ToolSpec
+import dev.omma.md3agent.llm.ChatTurn
+import dev.omma.md3agent.llm.ToolCall
+import dev.omma.md3agent.llm.ToolSpec
 import kotlinx.serialization.json.JsonObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

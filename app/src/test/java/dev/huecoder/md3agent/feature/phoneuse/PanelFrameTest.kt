@@ -1,7 +1,7 @@
-package dev.huecoder.md3agent.feature.phoneuse
+package dev.omma.md3agent.feature.phoneuse
 
-import dev.huecoder.md3agent.data.settings.PanelSpot
-import dev.huecoder.md3agent.data.settings.PhoneUseSettings
+import dev.omma.md3agent.data.settings.PanelSpot
+import dev.omma.md3agent.data.settings.PhoneUseSettings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

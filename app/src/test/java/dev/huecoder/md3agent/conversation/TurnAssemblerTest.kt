@@ -1,12 +1,12 @@
-package dev.huecoder.md3agent.conversation
+package dev.omma.md3agent.conversation
 
-import dev.huecoder.md3agent.data.attachments.Attachment
-import dev.huecoder.md3agent.data.attachments.AttachmentContent
-import dev.huecoder.md3agent.data.db.MessageEntity
-import dev.huecoder.md3agent.data.db.MessageRole
-import dev.huecoder.md3agent.data.db.MessageStatus
-import dev.huecoder.md3agent.llm.ChatTurn
-import dev.huecoder.md3agent.llm.ToolCall
+import dev.omma.md3agent.data.attachments.Attachment
+import dev.omma.md3agent.data.attachments.AttachmentContent
+import dev.omma.md3agent.data.db.MessageEntity
+import dev.omma.md3agent.data.db.MessageRole
+import dev.omma.md3agent.data.db.MessageStatus
+import dev.omma.md3agent.llm.ChatTurn
+import dev.omma.md3agent.llm.ToolCall
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

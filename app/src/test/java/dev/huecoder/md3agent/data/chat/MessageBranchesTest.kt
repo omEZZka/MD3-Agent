@@ -1,9 +1,9 @@
-package dev.huecoder.md3agent.data.chat
+package dev.omma.md3agent.data.chat
 
-import dev.huecoder.md3agent.data.db.MessageEntity
-import dev.huecoder.md3agent.data.db.MessageNode
-import dev.huecoder.md3agent.data.db.MessageRole
-import dev.huecoder.md3agent.data.db.MessageStatus
+import dev.omma.md3agent.data.db.MessageEntity
+import dev.omma.md3agent.data.db.MessageNode
+import dev.omma.md3agent.data.db.MessageRole
+import dev.omma.md3agent.data.db.MessageStatus
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue

@@ -1,8 +1,8 @@
-package dev.huecoder.md3agent.feature.chat
+package dev.omma.md3agent.feature.chat
 
-import dev.huecoder.md3agent.R
-import dev.huecoder.md3agent.llm.TokenUsage
-import dev.huecoder.md3agent.ui.text.UiText
+import dev.omma.md3agent.R
+import dev.omma.md3agent.llm.TokenUsage
+import dev.omma.md3agent.ui.text.UiText
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

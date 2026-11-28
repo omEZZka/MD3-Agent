@@ -1,4 +1,4 @@
-package dev.huecoder.md3agent.feature.chat
+package dev.omma.md3agent.feature.chat
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

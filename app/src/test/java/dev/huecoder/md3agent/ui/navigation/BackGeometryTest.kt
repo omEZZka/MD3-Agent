@@ -1,4 +1,4 @@
-package dev.huecoder.md3agent.ui.navigation
+package dev.omma.md3agent.ui.navigation
 
 import androidx.compose.animation.core.Easing
 import androidx.compose.ui.geometry.Rect

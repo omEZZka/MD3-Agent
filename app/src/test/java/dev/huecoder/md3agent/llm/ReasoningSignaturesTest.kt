@@ -1,11 +1,11 @@
-package dev.huecoder.md3agent.llm
+package dev.omma.md3agent.llm
 
-import dev.huecoder.md3agent.data.settings.ApiFormat
-import dev.huecoder.md3agent.data.settings.ProviderProfile
-import dev.huecoder.md3agent.llm.models.ReasoningEffort
-import dev.huecoder.md3agent.llm.wire.AnthropicChatWire
-import dev.huecoder.md3agent.llm.wire.ChatRequest
-import dev.huecoder.md3agent.llm.wire.ChatWire
+import dev.omma.md3agent.data.settings.ApiFormat
+import dev.omma.md3agent.data.settings.ProviderProfile
+import dev.omma.md3agent.llm.models.ReasoningEffort
+import dev.omma.md3agent.llm.wire.AnthropicChatWire
+import dev.omma.md3agent.llm.wire.ChatRequest
+import dev.omma.md3agent.llm.wire.ChatWire
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonArray

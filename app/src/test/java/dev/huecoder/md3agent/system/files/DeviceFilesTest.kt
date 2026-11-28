@@ -1,6 +1,6 @@
-package dev.huecoder.md3agent.system.files
+package dev.omma.md3agent.system.files
 
-import dev.huecoder.md3agent.data.settings.FileScope
+import dev.omma.md3agent.data.settings.FileScope
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals

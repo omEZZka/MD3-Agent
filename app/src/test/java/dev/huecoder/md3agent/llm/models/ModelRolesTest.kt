@@ -1,6 +1,6 @@
-package dev.huecoder.md3agent.llm.models
+package dev.omma.md3agent.llm.models
 
-import dev.huecoder.md3agent.data.settings.ApiFormat
+import dev.omma.md3agent.data.settings.ApiFormat
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

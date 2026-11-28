@@ -1,4 +1,4 @@
-package dev.huecoder.md3agent.data.settings
+package dev.omma.md3agent.data.settings
 
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals

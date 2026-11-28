@@ -1,6 +1,6 @@
-package dev.huecoder.md3agent.feature.onboarding
+package dev.omma.md3agent.feature.onboarding
 
-import dev.huecoder.md3agent.data.settings.ModePreset
+import dev.omma.md3agent.data.settings.ModePreset
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

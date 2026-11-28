@@ -1,4 +1,4 @@
-package dev.huecoder.md3agent.system.shell
+package dev.omma.md3agent.system.shell
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

@@ -1,4 +1,4 @@
-package dev.huecoder.md3agent.feature.settings
+package dev.omma.md3agent.feature.settings
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

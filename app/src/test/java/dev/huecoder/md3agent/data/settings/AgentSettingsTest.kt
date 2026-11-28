@@ -1,4 +1,4 @@
-package dev.huecoder.md3agent.data.settings
+package dev.omma.md3agent.data.settings
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame

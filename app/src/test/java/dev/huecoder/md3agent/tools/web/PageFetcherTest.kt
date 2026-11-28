@@ -1,9 +1,9 @@
-package dev.huecoder.md3agent.tools.web
+package dev.omma.md3agent.tools.web
 
-import dev.huecoder.md3agent.data.settings.FetchBackend
-import dev.huecoder.md3agent.data.settings.FetchSettings
-import dev.huecoder.md3agent.data.settings.NetworkSettings
-import dev.huecoder.md3agent.net.HttpClientProvider
+import dev.omma.md3agent.data.settings.FetchBackend
+import dev.omma.md3agent.data.settings.FetchSettings
+import dev.omma.md3agent.data.settings.NetworkSettings
+import dev.omma.md3agent.net.HttpClientProvider
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest

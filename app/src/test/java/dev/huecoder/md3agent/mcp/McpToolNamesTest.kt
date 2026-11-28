@@ -1,4 +1,4 @@
-package dev.huecoder.md3agent.mcp
+package dev.omma.md3agent.mcp
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

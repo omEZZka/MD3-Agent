@@ -1,4 +1,4 @@
-package dev.huecoder.md3agent.ui.math
+package dev.omma.md3agent.ui.math
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

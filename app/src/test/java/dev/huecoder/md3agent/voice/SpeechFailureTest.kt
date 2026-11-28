@@ -1,6 +1,6 @@
-package dev.huecoder.md3agent.voice
+package dev.omma.md3agent.voice
 
-import dev.huecoder.md3agent.net.HttpStatusException
+import dev.omma.md3agent.net.HttpStatusException
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.io.IOException

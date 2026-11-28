@@ -1,11 +1,11 @@
-package dev.huecoder.md3agent.assistant
+package dev.omma.md3agent.assistant
 
 import androidx.compose.ui.graphics.Color
-import dev.huecoder.md3agent.assistant.glow.GlowEnvelope
-import dev.huecoder.md3agent.assistant.glow.GlowLook
-import dev.huecoder.md3agent.assistant.glow.GlowPalette
-import dev.huecoder.md3agent.data.settings.AssistantGlow
-import dev.huecoder.md3agent.data.settings.AssistantSettings
+import dev.omma.md3agent.assistant.glow.GlowEnvelope
+import dev.omma.md3agent.assistant.glow.GlowLook
+import dev.omma.md3agent.assistant.glow.GlowPalette
+import dev.omma.md3agent.data.settings.AssistantGlow
+import dev.omma.md3agent.data.settings.AssistantSettings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

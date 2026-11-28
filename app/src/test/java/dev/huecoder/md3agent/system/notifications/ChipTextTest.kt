@@ -1,6 +1,6 @@
-package dev.huecoder.md3agent.system.notifications
+package dev.omma.md3agent.system.notifications
 
-import dev.huecoder.md3agent.data.settings.ChipContent
+import dev.omma.md3agent.data.settings.ChipContent
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

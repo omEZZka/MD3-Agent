@@ -1,8 +1,8 @@
-package dev.huecoder.md3agent.ui.physics
+package dev.omma.md3agent.ui.physics
 
 import androidx.compose.ui.geometry.Offset
-import dev.huecoder.md3agent.data.settings.AgentShape
-import dev.huecoder.md3agent.ui.avatar.polygon
+import dev.omma.md3agent.data.settings.AgentShape
+import dev.omma.md3agent.ui.avatar.polygon
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue

@@ -1,8 +1,8 @@
-package dev.huecoder.md3agent.ui.markdown
+package dev.omma.md3agent.ui.markdown
 
-import dev.huecoder.md3agent.ui.pictures.PictureAlign
-import dev.huecoder.md3agent.ui.pictures.PictureGrouping
-import dev.huecoder.md3agent.ui.pictures.PictureOptions
+import dev.omma.md3agent.ui.pictures.PictureAlign
+import dev.omma.md3agent.ui.pictures.PictureGrouping
+import dev.omma.md3agent.ui.pictures.PictureOptions
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

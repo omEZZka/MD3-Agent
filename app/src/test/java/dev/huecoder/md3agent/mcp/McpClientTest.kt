@@ -1,7 +1,7 @@
-package dev.huecoder.md3agent.mcp
+package dev.omma.md3agent.mcp
 
-import dev.huecoder.md3agent.conversation.PromptAnswer
-import dev.huecoder.md3agent.data.settings.McpServer
+import dev.omma.md3agent.conversation.PromptAnswer
+import dev.omma.md3agent.data.settings.McpServer
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
