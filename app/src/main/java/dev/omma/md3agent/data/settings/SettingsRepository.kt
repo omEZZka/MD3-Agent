@@ -5,7 +5,6 @@ import android.util.Log
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -62,17 +61,22 @@ class SettingsRepository(
 
     suspend fun current(): AppSettings = withContext(Dispatchers.Default) { toAppSettings(store.data.first()) }
 
+    suspend fun ensureZenProvider() {
+        val existing = decodeProviders(store.data.first()[Keys.PROVIDERS_ENCRYPTED])
+        if (existing.isEmpty()) {
+            upsertProvider(defaultZenProvider())
+            setActiveSelection(ModelSelection(ZenCatalog.PROVIDER_ID, ZenCatalog.FREE_MODELS.first().id))
+        }
+    }
+
     suspend fun upsertProvider(provider: ProviderProfile) = editProviders { providers ->
         val index = providers.indexOfFirst { it.id == provider.id }
         if (index == -1) providers + provider else providers.toMutableList().also { it[index] = provider }
-    }.also {
-        if (provider.id == ZenCatalog.PROVIDER_ID) store.edit { it.remove(Keys.ZEN_HIDDEN) }
     }
 
     suspend fun deleteProvider(providerId: String) {
         editProviders { providers -> providers.filterNot { it.id == providerId } }
         store.edit { prefs ->
-            if (providerId == ZenCatalog.PROVIDER_ID) prefs[Keys.ZEN_HIDDEN] = true
             if (prefs[Keys.ACTIVE_PROVIDER] == providerId) {
                 prefs.remove(Keys.ACTIVE_PROVIDER)
                 prefs.remove(Keys.ACTIVE_MODEL)
@@ -163,13 +167,11 @@ class SettingsRepository(
     }
 
     private fun toAppSettings(prefs: Preferences): AppSettings {
-        val stored = decodeProviders(prefs[Keys.PROVIDERS_ENCRYPTED])
-        val providers = if (stored.any { it.id == ZenCatalog.PROVIDER_ID } || prefs[Keys.ZEN_HIDDEN] == true) stored else listOf(defaultZenProvider()) + stored
+        val providers = decodeProviders(prefs[Keys.PROVIDERS_ENCRYPTED])
         val activeProvider = prefs[Keys.ACTIVE_PROVIDER]
         val remembered = decodeRemembered(prefs)
         val selection = activeSelectionOf(prefs)?.takeIf { chosen -> providers.any { it.id == chosen.providerId } }
             ?: providers.firstNotNullOfOrNull { provider -> remembered[provider.id]?.selectionIn(provider.id) }
-            ?: providers.firstOrNull { it.id == ZenCatalog.PROVIDER_ID }?.let { ModelSelection(it.id, ZenCatalog.FREE_MODELS.first().id) }
         return AppSettings(
             providers = providers,
             activeSelection = selection,
@@ -283,7 +285,6 @@ class SettingsRepository(
         val ASSISTANT = stringPreferencesKey("assistant")
         val MODE = stringPreferencesKey("mode")
         val IP_ROTATION = stringPreferencesKey("ip_rotation")
-        val ZEN_HIDDEN = booleanPreferencesKey("zen_hidden")
     }
 
     private class LastDecoded<T> {

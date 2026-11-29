@@ -106,6 +106,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
@@ -241,6 +242,7 @@ class AppContainer(context: Context) {
     )
 
     init {
+        runBlocking { settings.ensureZenProvider() }
         applicationScope.launch {
             settings.ipRotation.distinctUntilChanged().collect { ipRotation.sync(it) }
         }
