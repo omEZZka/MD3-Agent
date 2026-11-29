@@ -43,7 +43,8 @@ class ModelCatalog(
     }
 
     suspend fun refresh(provider: ProviderProfile): List<ModelInfo> {
-        val models = client.listModelInfo(provider)
+        val fetched = client.listModelInfo(provider)
+        val models = if (provider.id == ZenCatalog.PROVIDER_ID) fetched.filter { ZenCatalog.isFreeModel(it.id) } else fetched
         val catalog = ProviderCatalog(models, clock())
         catalogs.update { it + (provider.id to catalog) }
         withContext(Dispatchers.IO) {
@@ -88,8 +89,17 @@ class ModelCatalog(
                 Log.w(TAG, "Cached model list could not be read", e)
                 null
             }
-        } ?: return
+        } ?: run {
+            seed(providerId)
+            return
+        }
         catalogs.update { if (providerId in it) it else it + (providerId to cached) }
+    }
+
+    private fun seed(providerId: String) {
+        if (providerId != ZenCatalog.PROVIDER_ID) return
+        val bundled = ProviderCatalog(ZenCatalog.FREE_MODELS, 0L)
+        catalogs.update { if (providerId in it) it else it + (providerId to bundled) }
     }
 
     private fun fileFor(providerId: String) = File(directory, "$providerId.json")

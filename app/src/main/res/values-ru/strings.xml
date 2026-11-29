@@ -1130,4 +1130,22 @@
     <string name="callout_quote">Цитата</string>
     <string name="callout_summary">Кратко</string>
     <string name="details_default_summary">Подробности</string>
+<string name="settings_ip_rotation">Ротация IP</string>
+    <string name="settings_ip_rotation_summary_off">Выключена</string>
+    <string name="settings_ip_rotation_summary_on">Включена</string>
+    <string name="settings_ip_rotation_summary_ip">%1$s · каждые %2$d мин</string>
+    <string name="ip_rotation_current_ip">Текущий адрес</string>
+    <string name="ip_rotation_unknown">Ещё не проверен</string>
+    <string name="ip_rotation_ip_since">Используется %1$s</string>
+    <string name="ip_rotation_last_rotated">Последняя смена: %1$s</string>
+    <string name="ip_rotation_refresh">Проверить IP</string>
+    <string name="ip_rotation_enabled">Автосмена IP</string>
+    <string name="ip_rotation_enabled_summary">Периодически открывает вашу ссылку смены IP</string>
+    <string name="ip_rotation_interval">Интервал смены</string>
+    <string name="ip_rotation_minutes">%1$d мин</string>
+    <string name="ip_rotation_url">Ссылка для смены IP</string>
+    <string name="ip_rotation_url_placeholder">https://example.com/rotate-ip</string>
+    <string name="ip_rotation_rotate_now">Сменить IP сейчас</string>
+    <string name="ip_rotation_rotating">Меняем IP...</string>
+    <string name="ip_rotation_hint">Ссылка открывается GET-запросом, после чего новый адрес проверяется через Cloudflare. Таймер работает и при закрытом приложении.</string>
 </resources>

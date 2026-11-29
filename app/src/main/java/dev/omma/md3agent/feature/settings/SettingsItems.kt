@@ -86,6 +86,10 @@ val SETTINGS_ITEMS: List<SettingsItem> = listOf(
     SettingsItem(SettingsPage.NETWORK, R.string.network_doh_title),
     SettingsItem(SettingsPage.NETWORK, R.string.network_doh_server, R.string.network_doh_title),
 
+    SettingsItem(SettingsPage.IP_ROTATION, R.string.ip_rotation_enabled),
+    SettingsItem(SettingsPage.IP_ROTATION, R.string.ip_rotation_interval, R.string.settings_ip_rotation),
+    SettingsItem(SettingsPage.IP_ROTATION, R.string.ip_rotation_url, R.string.settings_ip_rotation),
+
     SettingsItem(SettingsPage.ABOUT, R.string.about_check_updates),
     SettingsItem(SettingsPage.ABOUT, R.string.about_source),
     SettingsItem(SettingsPage.ABOUT, R.string.about_license),

@@ -66,6 +66,7 @@ data class SettingsDestinations(
     val agent: () -> Unit,
     val memory: () -> Unit,
     val network: () -> Unit,
+    val ipRotation: () -> Unit,
     val tools: () -> Unit,
     val reminders: () -> Unit,
     val voice: () -> Unit,
@@ -94,6 +95,7 @@ data class SettingsDestinations(
         SettingsPage.NOTIFICATIONS -> notifications()
         SettingsPage.REMINDERS -> reminders()
         SettingsPage.NETWORK -> network()
+        SettingsPage.IP_ROTATION -> ipRotation()
         SettingsPage.ABOUT -> about()
     }
 }
@@ -191,6 +193,7 @@ private fun pageSummary(page: SettingsPage, settings: AppSettings, registry: Too
     SettingsPage.NOTIFICATIONS -> stringResource(R.string.settings_notifications_summary)
     SettingsPage.REMINDERS -> remindersSummary(reminderCount)
     SettingsPage.NETWORK -> networkSummary(settings)
+    SettingsPage.IP_ROTATION -> ipRotationSummary(settings)
     SettingsPage.ABOUT -> stringResource(R.string.settings_about_summary, BuildConfig.VERSION_NAME)
 }
 
@@ -263,6 +266,16 @@ private fun networkSummary(settings: AppSettings): String =
     } else {
         stringResource(R.string.settings_network_summary_system)
     }
+
+@Composable
+private fun ipRotationSummary(settings: AppSettings): String {
+    val rotation = settings.ipRotation
+    return when {
+        !rotation.enabled -> stringResource(R.string.settings_ip_rotation_summary_off)
+        rotation.currentIp.isBlank() -> stringResource(R.string.settings_ip_rotation_summary_on)
+        else -> stringResource(R.string.settings_ip_rotation_summary_ip, rotation.currentIp, rotation.intervalMinutes)
+    }
+}
 
 data class SettingsEntry(
     val icon: ImageVector,

@@ -28,6 +28,9 @@ data class AgentEditorRoute(val agentId: String? = null)
 data object NetworkSettingsRoute
 
 @Serializable
+data object IpRotationSettingsRoute
+
+@Serializable
 data object ModeRoute
 
 @Serializable

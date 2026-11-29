@@ -189,6 +189,16 @@
         </receiver>
 
         <receiver
+            android:name=".system.ip.IpRotationReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="dev.omma.md3agent.action.ROTATE_IP" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
             android:name=".system.notifications.NotificationActionReceiver"
             android:exported="false" />
 

@@ -5,9 +5,11 @@ import android.util.Log
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import dev.omma.md3agent.data.models.ZenCatalog
 import dev.omma.md3agent.llm.models.ReasoningEffort
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -54,16 +56,23 @@ class SettingsRepository(
         .map { decodeOrDefault(it[Keys.PHONE_PANEL], PhonePanelState.serializer(), PhonePanelState()) }
         .distinctUntilChanged()
 
+    val ipRotation: Flow<IpRotationSettings> = store.data
+        .map { decodeOrDefault(it[Keys.IP_ROTATION], IpRotationSettings.serializer(), IpRotationSettings()) }
+        .distinctUntilChanged()
+
     suspend fun current(): AppSettings = withContext(Dispatchers.Default) { toAppSettings(store.data.first()) }
 
     suspend fun upsertProvider(provider: ProviderProfile) = editProviders { providers ->
         val index = providers.indexOfFirst { it.id == provider.id }
         if (index == -1) providers + provider else providers.toMutableList().also { it[index] = provider }
+    }.also {
+        if (provider.id == ZenCatalog.PROVIDER_ID) store.edit { it.remove(Keys.ZEN_HIDDEN) }
     }
 
     suspend fun deleteProvider(providerId: String) {
         editProviders { providers -> providers.filterNot { it.id == providerId } }
         store.edit { prefs ->
+            if (providerId == ZenCatalog.PROVIDER_ID) prefs[Keys.ZEN_HIDDEN] = true
             if (prefs[Keys.ACTIVE_PROVIDER] == providerId) {
                 prefs.remove(Keys.ACTIVE_PROVIDER)
                 prefs.remove(Keys.ACTIVE_MODEL)
@@ -139,6 +148,11 @@ class SettingsRepository(
         prefs[Keys.PHONE_PANEL] = json.encodeToString(PhonePanelState.serializer(), transform(current))
     }
 
+    suspend fun updateIpRotation(transform: (IpRotationSettings) -> IpRotationSettings) = store.edit { prefs ->
+        val current = decodeOrDefault(prefs[Keys.IP_ROTATION], IpRotationSettings.serializer(), IpRotationSettings())
+        prefs[Keys.IP_ROTATION] = json.encodeToString(IpRotationSettings.serializer(), transform(current))
+    }
+
     fun newProviderId(): String = UUID.randomUUID().toString()
 
     private suspend fun editProviders(transform: (List<ProviderProfile>) -> List<ProviderProfile>) {
@@ -149,11 +163,13 @@ class SettingsRepository(
     }
 
     private fun toAppSettings(prefs: Preferences): AppSettings {
-        val providers = decodeProviders(prefs[Keys.PROVIDERS_ENCRYPTED])
+        val stored = decodeProviders(prefs[Keys.PROVIDERS_ENCRYPTED])
+        val providers = if (stored.any { it.id == ZenCatalog.PROVIDER_ID } || prefs[Keys.ZEN_HIDDEN] == true) stored else listOf(defaultZenProvider()) + stored
         val activeProvider = prefs[Keys.ACTIVE_PROVIDER]
         val remembered = decodeRemembered(prefs)
         val selection = activeSelectionOf(prefs)?.takeIf { chosen -> providers.any { it.id == chosen.providerId } }
             ?: providers.firstNotNullOfOrNull { provider -> remembered[provider.id]?.selectionIn(provider.id) }
+            ?: providers.firstOrNull { it.id == ZenCatalog.PROVIDER_ID }?.let { ModelSelection(it.id, ZenCatalog.FREE_MODELS.first().id) }
         return AppSettings(
             providers = providers,
             activeSelection = selection,
@@ -168,6 +184,7 @@ class SettingsRepository(
             assistant = decodeOrDefault(prefs[Keys.ASSISTANT], AssistantSettings.serializer(), AssistantSettings()),
             mode = decodeOrDefault(prefs[Keys.MODE], ModeSettings.serializer(), ModeSettings()),
             jailbreaks = decodeOrDefault(prefs[Keys.JAILBREAKS], JailbreakSettings.serializer(), JailbreakSettings()),
+            ipRotation = decodeOrDefault(prefs[Keys.IP_ROTATION], IpRotationSettings.serializer(), IpRotationSettings()),
         )
     }
 
@@ -265,6 +282,8 @@ class SettingsRepository(
         val NOTIFICATIONS = stringPreferencesKey("notifications")
         val ASSISTANT = stringPreferencesKey("assistant")
         val MODE = stringPreferencesKey("mode")
+        val IP_ROTATION = stringPreferencesKey("ip_rotation")
+        val ZEN_HIDDEN = booleanPreferencesKey("zen_hidden")
     }
 
     private class LastDecoded<T> {
@@ -279,5 +298,12 @@ class SettingsRepository(
 
     private companion object {
         const val TAG = "SettingsRepository"
+
+        fun defaultZenProvider() = ProviderProfile(
+            id = ZenCatalog.PROVIDER_ID,
+            name = "OpenCode Zen",
+            baseUrl = ZenCatalog.BASE_URL,
+            format = ApiFormat.OPENAI,
+        )
     }
 }

@@ -1127,4 +1127,22 @@
     <string name="callout_quote">Quote</string>
     <string name="callout_summary">Summary</string>
     <string name="details_default_summary">Details</string>
+<string name="settings_ip_rotation">IP rotation</string>
+    <string name="settings_ip_rotation_summary_off">Off</string>
+    <string name="settings_ip_rotation_summary_on">On</string>
+    <string name="settings_ip_rotation_summary_ip">%1$s · every %2$d min</string>
+    <string name="ip_rotation_current_ip">Current IP</string>
+    <string name="ip_rotation_unknown">Not checked yet</string>
+    <string name="ip_rotation_ip_since">In use for %1$s</string>
+    <string name="ip_rotation_last_rotated">Last changed: %1$s</string>
+    <string name="ip_rotation_refresh">Check IP</string>
+    <string name="ip_rotation_enabled">Automatic IP change</string>
+    <string name="ip_rotation_enabled_summary">Calls your Change-IP URL on a timer</string>
+    <string name="ip_rotation_interval">Change interval</string>
+    <string name="ip_rotation_minutes">%1$d min</string>
+    <string name="ip_rotation_url">Change-IP URL</string>
+    <string name="ip_rotation_url_placeholder">https://example.com/rotate-ip</string>
+    <string name="ip_rotation_rotate_now">Change IP now</string>
+    <string name="ip_rotation_rotating">Changing IP...</string>
+    <string name="ip_rotation_hint">The link is opened with a GET request, then the new exit IP is checked via Cloudflare. The timer keeps running while the app is closed.</string>
 </resources>

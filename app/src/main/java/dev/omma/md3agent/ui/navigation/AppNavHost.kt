@@ -46,6 +46,7 @@ import dev.omma.md3agent.feature.settings.DeviceAccessScreen
 import dev.omma.md3agent.feature.settings.PhoneUseSettingsScreen
 import dev.omma.md3agent.feature.settings.MemorySettingsScreen
 import dev.omma.md3agent.feature.settings.NetworkSettingsScreen
+import dev.omma.md3agent.feature.settings.IpRotationSettingsScreen
 import dev.omma.md3agent.feature.settings.NotificationSettingsScreen
 import dev.omma.md3agent.feature.settings.ProviderEditorScreen
 import dev.omma.md3agent.feature.settings.SettingsDestinations
@@ -126,6 +127,7 @@ private fun AppNavGraph(start: Any, chatToOpen: String?, onChatOpened: () -> Uni
                     agent = { navController.navigate(AgentsRoute) },
                     memory = { navController.navigate(MemorySettingsRoute) },
                     network = { navController.navigate(NetworkSettingsRoute) },
+                    ipRotation = { navController.navigate(IpRotationSettingsRoute) },
                     tools = { navController.navigate(ToolSettingsRoute) },
                     reminders = { navController.navigate(RemindersRoute) },
                     voice = { navController.navigate(VoiceSettingsRoute) },
@@ -204,6 +206,7 @@ private fun AppNavGraph(start: Any, chatToOpen: String?, onChatOpened: () -> Uni
         }
         screen<MemorySettingsRoute>(backMotion) { MemorySettingsScreen(onBack = navController::popBackStack) }
         screen<NetworkSettingsRoute>(backMotion) { NetworkSettingsScreen(onBack = navController::popBackStack) }
+        screen<IpRotationSettingsRoute>(backMotion) { IpRotationSettingsScreen(onBack = navController::popBackStack) }
         screen<ToolSettingsRoute>(backMotion) { ToolSettingsScreen(onBack = navController::popBackStack) }
         screen<RemindersRoute>(backMotion) { RemindersScreen(onBack = navController::popBackStack) }
         screen<DeviceAccessRoute>(backMotion) { DeviceAccessScreen(onBack = navController::popBackStack) }

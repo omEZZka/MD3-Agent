@@ -11,6 +11,7 @@ import dev.omma.md3agent.assistant.ScreenContextStore
 import dev.omma.md3agent.conversation.BackgroundWorkService
 import dev.omma.md3agent.conversation.ConversationRunner
 import dev.omma.md3agent.system.lifecycle.AppVisibility
+import dev.omma.md3agent.system.ip.IpRotationManager
 import dev.omma.md3agent.conversation.GeneratedImages
 import dev.omma.md3agent.conversation.UserPrompts
 import dev.omma.md3agent.tools.AskUserTool
@@ -122,6 +123,7 @@ class AppContainer(context: Context) {
         .stateIn(applicationScope, SharingStarted.Eagerly, null)
     val hapticEngine = HapticEngine(appContext)
     val httpClients = HttpClientProvider(settings.networkSettings, applicationScope)
+    val ipRotation = IpRotationManager(appContext, settings, httpClients)
 
     private val database = AppDatabase.build(context)
     val attachments = AttachmentStore(context)
@@ -239,6 +241,9 @@ class AppContainer(context: Context) {
     )
 
     init {
+        applicationScope.launch {
+            settings.ipRotation.distinctUntilChanged().collect { ipRotation.sync(it) }
+        }
         applicationScope.launch {
             settings.settings.map { it.tools.mcpServers }.distinctUntilChanged().collect(mcp::sync)
         }

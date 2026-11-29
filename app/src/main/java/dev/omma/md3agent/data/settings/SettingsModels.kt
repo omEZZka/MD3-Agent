@@ -48,6 +48,7 @@ data class AppSettings(
     val assistant: AssistantSettings = AssistantSettings(),
     val mode: ModeSettings = ModeSettings(),
     val jailbreaks: JailbreakSettings = JailbreakSettings(),
+    val ipRotation: IpRotationSettings = IpRotationSettings(),
 ) {
     fun provider(id: String?): ProviderProfile? = providers.firstOrNull { it.id == id }
 
